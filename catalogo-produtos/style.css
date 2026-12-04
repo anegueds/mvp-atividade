@@ -1,0 +1,284 @@
+
+/* =====================================
+   BOOKS & CO. — IDENTIDADE VISUAL
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --verde: #263c30;
+    --verde-claro: #3e5947;
+    --vinho: #713c3c;
+    --dourado: #b4935d;
+    --creme: #f5efe3;
+    --papel: #fffdf8;
+    --texto: #302d27;
+    --texto-suave: #81796c;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background-color: var(--creme);
+    color: var(--texto);
+}
+
+/* CABEÇALHO */
+
+header {
+    background:
+        radial-gradient(ellipse at top, #3c5946, transparent 75%),
+        var(--verde);
+    color: var(--creme);
+    text-align: center;
+    padding: 65px 20px 60px;
+    border-bottom: 4px solid var(--dourado);
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 54px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    margin: 0 0 8px;
+}
+
+header p {
+    color: #e0d3bb;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+main {
+    max-width: 1250px;
+    margin: 55px auto;
+    padding: 15px 25px;
+}
+
+.catalogo h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--verde);
+    margin-bottom: 30px;
+}
+
+.catalogo h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background-color: var(--dourado);
+    margin-top: 10px;
+}
+
+/* ORGANIZAÇÃO DOS CARDS */
+
+#lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* CARDS */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 420px;
+    padding: 23px;
+    background-color: var(--papel);
+    border: 1px solid #e5dac7;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(53, 43, 29, 0.04);
+
+    animation: aparecer 0.7s ease both;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--dourado);
+    box-shadow: 0 15px 30px rgba(53, 43, 29, 0.12);
+}
+
+/* CAPAS DOS LIVROS */
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 18px;
+
+    transition: transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.045);
+}
+
+/* INFORMAÇÕES DOS LIVROS */
+
+.card h3 {
+    min-height: 48px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--verde);
+    margin: 12px 0 8px;
+}
+
+.card .autor {
+    min-height: 24px;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.card .preco {
+    margin-top: auto;
+    margin-bottom: 15px;
+    color: var(--vinho);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* BOTÕES */
+
+.card button {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--verde);
+    color: var(--creme);
+    border: 1px solid var(--verde);
+    border-radius: 3px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.card button:hover {
+    background-color: var(--vinho);
+    border-color: var(--vinho);
+}
+
+.card button:active {
+    transform: scale(0.97);
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background-color: var(--verde);
+    color: #e0d3bb;
+    border-top: 3px solid var(--dourado);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+footer p {
+    margin: 6px 0;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+    #lista-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        padding: 45px 15px;
+    }
+
+    header h1 {
+        font-size: 40px;
+    }
+
+    header p {
+        font-size: 11px;
+    }
+
+    main {
+        margin: 35px auto;
+        padding: 15px 18px;
+    }
+
+    .catalogo h2 {
+        font-size: 30px;
+    }
+
+    #lista-produtos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACESSIBILIDADE: REDUZIR MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
